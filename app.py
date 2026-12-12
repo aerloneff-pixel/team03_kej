@@ -9,7 +9,7 @@ COLOR='#087f8c'
 st.markdown('''<style>.block-container{padding-top:2rem;max-width:1400px} [data-testid="stMetric"]{border:1px solid rgba(128,128,128,.24);border-radius:12px;padding:16px} .hero{background:linear-gradient(110deg,#104c50,#087f8c);color:white;padding:28px;border-radius:16px;margin-bottom:20px}.hero h1{color:white;margin:0;font-size:2.1rem}.hero p{margin:8px 0 0;color:#e0f2f1}</style>''',unsafe_allow_html=True)
 st.markdown('<div class="hero"><small>SEOUL OPEN DATA · MOBILITY ANALYTICS</small><h1>🚇 SEOUL METRO INSIGHT</h1><p>서울 및 수도권 지하철 역별 일일 승하차 인원 분석 서비스</p></div>',unsafe_allow_html=True)
 @st.cache_data
-def get_data(): return load_data(Path(__file__).parent/'data')
+def get_data(): return load_data(Path(__file__).parent)
 try: data=get_data()
 except Exception as e: st.error(str(e)); st.stop()
 start,end=data['날짜'].min(),data['날짜'].max()
